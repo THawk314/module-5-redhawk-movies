@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>redhawk-movies</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+    <script
+      src="https://kit.fontawesome.com/a7a15f69c6.js"
+      crossorigin="anonymous"></script>
+    <script
+      type="text/javascript"
+      src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
+    <script type="text/javascript">
+      (function () {
+        emailjs.init({
+          publicKey: "8oVd5ZsgJ4yo913PM",
+        });
+      })();
+    </script>
+  </head>
+
+  <nav>
+    <div class="nav__container">
+        <div class="nav__logo">
+          <img src="./assets/hawk1.png" alt="logo" class="nav__logo--img" />
+          <div class="nav__titles"><h2 >RedHawk</h2>
+          <h5>productions</h5></div>
+          
+        </div>
+
+        <div class="input__wrapper">
+          <div class="searchInput">
+            <input
+              class="search__input"
+              type="text"
+              id="searchInput"
+              placeholder="Search movies..."
+              required />
+            <button class="search__input--button">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- CONTROLS -->
+
+    <div class="controls">
+      <p id="resultsInfo" class="resultsInfo">Showing: </p>
+      <div>
+        <label for="sortSelect" class="sortSelect">Sort:</label>
+        <select name="" id="sortSelect">
+          <option value="default">Default</option>
+          <option value="a-z">A - Z</option>
+          <option value="z-a">Z - A</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- MOVIE CARDS -->
+    <div class="movies" id="movies">
+      <div class="movie">
+        <img class="movie-card__img" src="" alt="">
+        <h2 class="movie-card__title"></h2>
+        <p class="movie-card__year"></p>
+      </div>
+      
+    </div>
+                
+  </main>
+
+  <footer>
+    <p>Created by Thomas Hawk. Powered by OMDBapi.</p>
+  </footer>
+</html>
