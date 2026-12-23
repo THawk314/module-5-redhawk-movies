@@ -23,43 +23,42 @@
 
   <nav>
     <div class="nav__container">
-        <div class="nav__logo">
-          <img src="./assets/hawk1.png" alt="logo" class="nav__logo--img" />
-          <div class="nav__titles"><h2 >RedHawk</h2>
-          <h5>productions</h5></div>
-          
+      <div class="nav__logo">
+        <img src="./assets/hawk1.png" alt="logo" class="nav__logo--img" />
+        <div class="nav__titles">
+          <h2>RedHawk</h2>
+          <h5>productions</h5>
         </div>
+      </div>
 
-        <div class="input__wrapper">
+      <!-- INPUT -->
+
+      <div class="input__wrapper">
           <div class="searchInput">
             <input
               class="search__input"
               type="text"
               id="searchInput"
-              placeholder="Search movies..." 
+              placeholder="Search movies..." onkeydown="renderMovies(event)"
               required />
-            <button class="search__input--button">
+            <button class="search__input--button" type="submit">
               <i class="fa-solid fa-magnifying-glass"></i>
             </button>
           </div>
         </div>
       </div>
-    
-    </div>
+
   </nav>
 
   <main>
-
     <!-- CONTROLS -->
 
     <div class="controls">
-      <p id="resultsInfo" class="resultsInfo">Showing: </p>
+      <p id="resultsInfo" class="resultsInfo">Showing:</p>
       <div>
-        <label for="sortSelect" class="sortSelect">Sort:</label>
-        <select name="" id="sortSelect">
-          <option value="default">Default</option>
-          <option value="a-z">A - Z</option>
-          <option value="z-a">Z - A</option>
+          <select id="sortSelect" onchange="filterMovies(event)">
+          <option value="" disabled selected>Sort</option>
+          <option value="type">Type</option>
           <option value="newest">Newest</option>
           <option value="oldest">Oldest</option>
         </select>
@@ -69,13 +68,12 @@
     <!-- MOVIE CARDS -->
     <div class="movies" id="movies">
       <div class="movie">
-        <img class="movie-card__img" src="" alt="">
+        <img class="movie-card__img" src="" alt="" />
         <h2 class="movie-card__title"></h2>
         <p class="movie-card__year"></p>
+        <h4 class="movie-card__type"></h4>
       </div>
-      
     </div>
-                
   </main>
 
   <footer>
