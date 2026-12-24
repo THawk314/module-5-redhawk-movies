@@ -25,24 +25,14 @@ async function renderMovies(event) {
 
   // SPINNER
 
-  // const moviesWrapper = document.querySelector(".movies");
-
-  // moviesWrapper.classList += " movies__loading";
-
-  // if (!movies) {
-  //   movies = await fetch(
-  //     `https://www.omdbapi.com/?apikey=544548ff&s=${searchTerm || "fast"}`,
-  //   );
-  // }
-
-  // moviesWrapper.classList.remove("movies__loading");
-
-
+  const spinner = document.querySelector(".movies__loading");
 
   if (key === "Enter" || !event) {
     const searchTerm = document
       .getElementById("searchInput")
       .value.toLowerCase();
+
+    spinner.style.display = "flex";
 
     const moviesRes = await fetch(
       `https://www.omdbapi.com/?apikey=544548ff&s=${searchTerm || "fast"}`,
@@ -51,11 +41,10 @@ async function renderMovies(event) {
     movies = moviesData.Search;
     movieListEl.innerHTML = movies.map((movie) => moviesHTML(movie)).join("");
 
-    await renderMovies(searchTerm);
+    spinner.style.display = "none";
+
     searchInput.value = "";
   }
-
-  
 }
 
 // SORTING
@@ -77,7 +66,13 @@ function filterMovies(event) {
 
 function moviesHTML(movie) {
   return `<div class="movie">
-        <img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title}">
+        ${
+          movie.Poster === "N/A"
+            ? `<div class="movie-card__poster-placeholder">
+       Movie Poster Not Available
+     </div>`
+            : `<img class="movie-card__img" src="${movie.Poster}" alt="${movie.Title}" onerror="this.outerHTML='<div class=movie-card__poster-placeholder>Movie Poster Not Available</div>'">`
+        }
         <h2 class="movie-card__title">${movie.Title}</h2>
         <p class="movie-card__year">${movie.Year}</p>
         <h4 class="movie-card__type">${movie.Type}</h4>

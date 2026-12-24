@@ -42,7 +42,7 @@
             placeholder="Search movies..."
             onkeydown="renderMovies(event)"
             required />
-          <button class="search__input--button" type="submit" aria-label="Search">
+          <button class="search__input--button" type="submit" aria-label="Search" onclick="renderMovies()">
             <i class="fa-solid fa-magnifying-glass"></i>
           </button>
         </div>
@@ -80,9 +80,6 @@
           <h4 class="movie-card__type"></h4>
         </div>
       </div>
-    </div>
-    <div class="movie-card__poster-placeholder">
-      Movie Poster<br />Not Available
     </div>
   </main>
 
