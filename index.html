@@ -34,29 +34,28 @@
       <!-- INPUT -->
 
       <div class="input__wrapper">
-          <div class="searchInput">
-            <input
-              class="search__input"
-              type="text"
-              id="searchInput"
-              placeholder="Search movies..." onkeydown="renderMovies(event)"
-              required />
-            <button class="search__input--button" type="submit">
-              <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-          </div>
+        <div class="searchInput">
+          <input
+            class="search__input"
+            type="text"
+            id="searchInput"
+            placeholder="Search movies..."
+            onkeydown="renderMovies(event)"
+            required />
+          <button class="search__input--button" type="submit" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
         </div>
       </div>
-
+    </div>
   </nav>
 
   <main>
     <!-- CONTROLS -->
 
     <div class="controls">
-      <p id="resultsInfo" class="resultsInfo">Showing:</p>
       <div>
-          <select id="sortSelect" onchange="filterMovies(event)">
+        <select id="sortSelect" onchange="filterMovies(event)">
           <option value="" disabled selected>Sort</option>
           <option value="type">Type</option>
           <option value="newest">Newest</option>
@@ -65,14 +64,25 @@
       </div>
     </div>
 
+    <!-- SPINNER -->
+
+    <div class="movies__loading">
+      <i class="fas fa-spinner movies__loading--spinner"></i>
+    </div>
+
     <!-- MOVIE CARDS -->
-    <div class="movies" id="movies">
-      <div class="movie">
-        <img class="movie-card__img" src="" alt="" />
-        <h2 class="movie-card__title"></h2>
-        <p class="movie-card__year"></p>
-        <h4 class="movie-card__type"></h4>
+    <div class="movie-card__container">
+      <div class="movies" id="movies">
+        <div class="movie">
+          <img class="movie-card__img" src="" alt="" />
+          <h2 class="movie-card__title"></h2>
+          <p class="movie-card__year"></p>
+          <h4 class="movie-card__type"></h4>
+        </div>
       </div>
+    </div>
+    <div class="movie-card__poster-placeholder">
+      Movie Poster<br />Not Available
     </div>
   </main>
 

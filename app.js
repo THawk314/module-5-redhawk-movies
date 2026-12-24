@@ -22,36 +22,52 @@ let movies = [];
 
 async function renderMovies(event) {
   const key = event?.key;
-     
-  if(key === 'Enter' || !event) {
-    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
 
-    const moviesRes = await fetch(`https://www.omdbapi.com/?apikey=544548ff&s=${searchTerm || "fast"}`,);
+  // SPINNER
+
+  // const moviesWrapper = document.querySelector(".movies");
+
+  // moviesWrapper.classList += " movies__loading";
+
+  // if (!movies) {
+  //   movies = await fetch(
+  //     `https://www.omdbapi.com/?apikey=544548ff&s=${searchTerm || "fast"}`,
+  //   );
+  // }
+
+  // moviesWrapper.classList.remove("movies__loading");
+
+
+
+  if (key === "Enter" || !event) {
+    const searchTerm = document
+      .getElementById("searchInput")
+      .value.toLowerCase();
+
+    const moviesRes = await fetch(
+      `https://www.omdbapi.com/?apikey=544548ff&s=${searchTerm || "fast"}`,
+    );
     const moviesData = await moviesRes.json();
     movies = moviesData.Search;
-    // console.log(moviesData);
     movieListEl.innerHTML = movies.map((movie) => moviesHTML(movie)).join("");
 
     await renderMovies(searchTerm);
     searchInput.value = "";
   }
 
+  
 }
 
 // SORTING
 
-function filterMovies (event) {
-  const filter = event.target.value
+function filterMovies(event) {
+  const filter = event.target.value;
 
   if (filter === "newest") {
-    movies.sort ((a, b) => parseInt(b.Year) - parseInt(a.Year));
-  }
-
-  else if (filter === "oldest") {
-    movies.sort ((a, b) => parseInt(a.Year) - parseInt(b.Year));
-  }
-
-  else if (filter === "type") {
+    movies.sort((a, b) => parseInt(b.Year) - parseInt(a.Year));
+  } else if (filter === "oldest") {
+    movies.sort((a, b) => parseInt(a.Year) - parseInt(b.Year));
+  } else if (filter === "type") {
     const order = { movie: 1, series: 2, game: 3 };
     movies.sort((a, b) => order[a.Type] - order[b.Type]);
   }
